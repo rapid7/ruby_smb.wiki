@@ -110,13 +110,13 @@ Extend `Smb2`'s bit-struct stuff to work on SMB 1. This would have the
 advantage of consolidating the two libraries and allowing a simpler
 client for negotiating which protocol to use with a given server.
 
-## Server implementation *probably not*
+## Server implementation - *probably not*
 
 On the bubble
 
 Many unknown unknowns
 
-## Kerberos support *probably not*
+## Kerberos support - *probably not*
 
 There is a partial implementation of kerberos in `Rex` that may make
 this easier, but I'm not optimistic on getting it done in the short term
