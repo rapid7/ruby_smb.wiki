@@ -32,18 +32,23 @@ malformed packets, the library shouldn't care.
 The information needed for what we usually think of as `stat` comes from
 the various [QueryFileInfo](https://msdn.microsoft.com/en-us/library/cc246557.aspx)
 requests. In smbclient, when you type `ls` it sends a
-[FileAllInformation request](https://msdn.microsoft.com/en-us/library/ff469436.aspx)
+[FileAllInformation](https://msdn.microsoft.com/en-us/library/ff469436.aspx) request
 
 1. See what Windows does in this case
 2. Implement whatever Windows does
 
+## `smbclient` workalike
+
+- https://github.com/rapid7/smb2/issues/40
+
 ## Dialect differences
 
-I'm not actually sure what's different. Requires combing through all the
-packet descriptions and examples for differences between 0x0200, 0x0202,
-and 0x0224.
+Requires combing through all the packet descriptions and examples for
+differences between 0x0200, 0x0202, and 0x0224.
 
 ### Dialect `0x0200`
+
+- https://github.com/rapid7/smb2/issues/5
 
 Needed for talking to Vista with no patches.
 
@@ -110,4 +115,9 @@ client for negotiating which protocol to use with a given server.
 On the bubble
 
 Many unknown unknowns
+
+## Kerberos support *probably not*
+
+There is a partial implementation of kerberos in `Rex` that may make
+this easier, but I'm not optimistic on getting it done in the short term
 
