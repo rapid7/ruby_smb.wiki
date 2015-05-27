@@ -80,6 +80,8 @@ upstream.
 
 ## Integration with Metasploit Framework
 
+### `Smb2::Dispatcher` using `Rex::Socket`s
+
 ### NTLM
 
 First, we need NTLM support to work for SMB1 and SMB2 protocols. MSF
