@@ -27,6 +27,8 @@ malformed packets, the library shouldn't care.
 
 ## Stat files
 
+- https://github.com/rapid7/smb2/milestones/Query%20File%20Info
+
 The information needed for what we usually think of as `stat` comes from
 the various [QueryFileInfo](https://msdn.microsoft.com/en-us/library/cc246557.aspx)
 requests. In smbclient, when you type `ls` it sends a
