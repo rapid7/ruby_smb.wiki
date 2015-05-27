@@ -80,7 +80,7 @@ upstream.
 
 ## Integration with Metasploit Framework
 
-### `Smb2::Dispatcher` using `Rex::Socket`s
+### Create a new `Smb2::Dispatcher` using `Rex::Socket`s
 
 ### NTLM
 
