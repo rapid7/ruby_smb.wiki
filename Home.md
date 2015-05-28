@@ -114,8 +114,6 @@ client for negotiating which protocol to use with a given server.
 
 ## Server implementation - *probably not*
 
-On the bubble
-
 Many unknown unknowns
 
 ## Kerberos support - *probably not*
