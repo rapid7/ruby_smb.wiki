@@ -6,7 +6,7 @@ Some things to do to get started contributing to this project:
 - Familiarise yourself with the [SMB](https://msdn.microsoft.com/en-us/library/ee442092.aspx) and [SMB2](https://msdn.microsoft.com/en-us/library/cc246482.aspx) protocols
 - Familiarise yourself with the [BinData Library](https://github.com/dmendel/bindata/wiki) as all packets are created using this library.
 
-# `RubySMB` Design Goals
+# RubySMB Design Goals
 
 ## Sockets should be made by the application, not the library
 
