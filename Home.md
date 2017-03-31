@@ -40,8 +40,8 @@ The `RubySMB::Client` should have easy simple to use interfaces that allow peopl
 - [ ] Complete all File CRUD(Create Read Update Delete) capabilities
 - [ ] Make sure we can support named pipes 
 - [ ] Implement a basic File Server that allows users to register a resource on the server and assign a callback to be fired whenever that resource is required 
-- [ ] smb_version module updated to use this library
-- [ ] psexec module updated to use this library
+- [ ] [smb_version module](https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/smb/smb_version.rb) updated to use this library
+- [ ] [psexec module](https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/smb/psexec.rb) updated to use this library
 - [ ] Meterpreter named pipe transport
 - [ ] Integrate the file server so that exploits can use it to serve files up
 
