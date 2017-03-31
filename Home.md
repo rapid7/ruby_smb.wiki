@@ -44,7 +44,7 @@ All submitted code should have RSpec3 test coverage.
 All submitted code should have YARD docs. The top level YARD doc for a packet class should include a reference to the MSDN page on that packet structure.
 
 For Example:
-```
+```ruby
 module RubySMB
   module SMB2
     module BitField
@@ -82,15 +82,14 @@ class NegotiateRequest < RubySMB::GenericPacket
         smb2_header         :smb2_header
         uint16              :structure_size,      label: 'Structure Size', initial_value: 36
         uint16              :dialect_count,       label: 'Dialect Count'
-        smb2_security_mode  :security_mode
+        **smb2_security_mode  :security_mode**
         uint16              :reserved1, label: 'Reserved', initial_value: 0
         smb2_capabilities   :capabilities
         string              :client_guid,         label: 'Client GUID',        length: 16
         file_time           :client_start_time,   label: 'Client Start Time',  initial_value: 0
         array               :dialects,            label: 'Dialects',           type: :uint16, read_until: :eof
 ```
-
-You 
+ 
 ## Short Term Goals
 - [ ] Complete all File CRUD(Create Read Update Delete) capabilities
 - [ ] Make sure we can support named pipes 
