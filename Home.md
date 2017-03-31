@@ -37,16 +37,13 @@ RubySMB is being developed with an eye towards use in Metasploit. This means tha
 The `RubySMB::Client` should have easy simple to use interfaces that allow people to perform basic tasks over SMB without having to care about all of the underlying mechanisms. It should not, however, restrict access to those mechanisms. The Client is being built in such a way that a user can reach past the levels of abstraction as deeply or shallowly as they need for their own purposes.
 
 ## Short Term Goals
-
-- [ ] Complete all File CRUD(Create Read Update Delete) capabilities 
+- [ ] Complete all File CRUD(Create Read Update Delete) capabilities
 - [ ] Make sure we can support named pipes 
 - [ ] Implement a basic File Server that allows users to register a resource on the server and assign a callback to be fired whenever that resource is required 
-
-  **Integrations with Metasploit Framework**
 - [ ] smb_version module updated to use this library
 - [ ] psexec module updated to use this library
-- [ ] Meterpreter named pipe transport 
--[ ] Integrate the file server so that exploits can use it to serve files up
+- [ ] Meterpreter named pipe transport
+- [ ] Integrate the file server so that exploits can use it to serve files up
 
 ## Long Term Goals
 
