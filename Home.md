@@ -82,14 +82,16 @@ class NegotiateRequest < RubySMB::GenericPacket
         smb2_header         :smb2_header
         uint16              :structure_size,      label: 'Structure Size', initial_value: 36
         uint16              :dialect_count,       label: 'Dialect Count'
-        **smb2_security_mode  :security_mode**
+        smb2_security_mode  :security_mode
         uint16              :reserved1, label: 'Reserved', initial_value: 0
         smb2_capabilities   :capabilities
         string              :client_guid,         label: 'Client GUID',        length: 16
         file_time           :client_start_time,   label: 'Client Start Time',  initial_value: 0
         array               :dialects,            label: 'Dialects',           type: :uint16, read_until: :eof
 ```
- 
+ You can see our smb2_security_mode field declared in the middle of the packet there, and given a name of `security_mode`
+This allows a user to do something like this: `packet.security_mode.signing_required = 1`. It allows for the maximum power and flexibility when manipulating these packets later.
+
 ## Short Term Goals
 - [ ] Complete all File CRUD(Create Read Update Delete) capabilities
 - [ ] Make sure we can support named pipes 
