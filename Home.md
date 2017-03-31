@@ -36,6 +36,61 @@ RubySMB is being developed with an eye towards use in Metasploit. This means tha
 
 The `RubySMB::Client` should have easy simple to use interfaces that allow people to perform basic tasks over SMB without having to care about all of the underlying mechanisms. It should not, however, restrict access to those mechanisms. The Client is being built in such a way that a user can reach past the levels of abstraction as deeply or shallowly as they need for their own purposes.
 
+## Style Guidelines
+
+All Ruby code should try to follow the [ruby community style guide](https://github.com/bbatsov/ruby-style-guide) as much as possible.
+
+All submitted code should have RSpec3 test coverage.
+All submitted code should have YARD docs. The top level YARD doc for a packet class should include a reference to the MSDN page on that packet structure.
+
+For Example:
+```
+module RubySMB
+  module SMB2
+    module BitField
+      # Represents a Security Mode BitField as defined by
+      # [2.2.3 SMB2 NEGOTIATE Request](https://msdn.microsoft.com/en-us/library/cc246543.aspx)
+      class Smb2SecurityMode < BinData::Record
+```
+
+
+Any bit flag fields should be set up as a separate class, and defined bit by bit so that users can easily tweak the value of the field without having to use binary operators. For example Let's look at the `Smb2SecurityMode` field again.
+
+It is defined like this:
+```ruby
+module RubySMB
+  module SMB2
+    module BitField
+      # Represents a Security Mode BitField as defined by
+      # [2.2.3 SMB2 NEGOTIATE Request](https://msdn.microsoft.com/en-us/library/cc246543.aspx)
+      class Smb2SecurityMode < BinData::Record
+        endian :little
+        bit6    :reserved,          label: 'Reserved'
+        bit1    :signing_required,  label: 'Signing Required'
+        bit1    :signing_enabled,   label: 'Signing Enabled'
+        uint8   :reserved2,         label: 'Reserved'
+      end
+    end
+  end
+end
+
+```
+This defines the field as its own type which can then be declared in a packet like the SMB2 `NegotiateRequest`
+```ruby
+class NegotiateRequest < RubySMB::GenericPacket
+        endian              :little
+        smb2_header         :smb2_header
+        uint16              :structure_size,      label: 'Structure Size', initial_value: 36
+        uint16              :dialect_count,       label: 'Dialect Count'
+        smb2_security_mode  :security_mode
+        uint16              :reserved1, label: 'Reserved', initial_value: 0
+        smb2_capabilities   :capabilities
+        string              :client_guid,         label: 'Client GUID',        length: 16
+        file_time           :client_start_time,   label: 'Client Start Time',  initial_value: 0
+        array               :dialects,            label: 'Dialects',           type: :uint16, read_until: :eof
+```
+
+You 
 ## Short Term Goals
 - [ ] Complete all File CRUD(Create Read Update Delete) capabilities
 - [ ] Make sure we can support named pipes 
