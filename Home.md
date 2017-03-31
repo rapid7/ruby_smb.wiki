@@ -1,123 +1,54 @@
-# `Smb2` Design Goals
+# Getting Started
+
+Some things to do to get started contributing to this project:
+
+- Fork this Repo like you would any other Github project
+- Familiarise yourself with the SMB and SMB2 protocols
+- Familiarise yourself with the [BinData Library](https://github.com/dmendel/bindata/wiki) as all packets are created using this library.
+
+# `RubySMB` Design Goals
 
 ## Sockets should be made by the application, not the library
 
-This means `Smb2` should work with anything that responds to a certain
+This means `RubySMB` should work with anything that responds to a certain
 interface, i.e., if it looks like a socket, it should work. To that end,
-the `Smb2::Dispatcher` classes act as a wrapper for whatever socket you
+the Dispatcher classes act as a wrapper for whatever socket you
 like.
 
 ## Follow the spec by default
 
-The `Smb2` library should, by default, produce packets that look like
-Windows' packets or smbclient's packets.
+The `RubySMB` library should, by default, produce packets that conform to the spec.
+
+Details on the packet specifications for the protocol can be found on MSDN:
+
+[SMB1](https://msdn.microsoft.com/en-us/library/ee441741.aspx)
+[SMB2](https://msdn.microsoft.com/en-us/library/cc246497.aspx)
+
+In general, the library should attempt to look as close as possible to traffic produced by legitimate clients like Windows, OSX, or smbclient.
+
+We recommend observing actual traffic in Wireshark while having clients perform the actions you are trying to implement. For example, if you were implementing writing to a file, open Wireshark on the server and then from a Windows client write a file to the share. Wireshark's SMB/SMB2 Dissectors are excellent, and will help you understand what is going on.
 
 ## Allow deviating when necessary
 
-Since BitStruct objects are just Strings, it's pretty easy to modify
-them before dumping to the wire. If an application wants to push
-malformed packets, the library shouldn't care.
+RubySMB is being developed with an eye towards use in Metasploit. This means that we need to be able to send packets that do NOT confirm to the spec sometimes, in order to create certain exploit scenarios. Every packet can be individually crafted, and altered either as a BinData structure, or after it has been turned into a binary string, but before it is sent over the wire.
 
+## An Easy to use client
 
-# `Smb2` Remaining Work
+The `RubySMB::Client` should have easy simple to use interfaces that allow people to perform basic tasks over SMB without having to care about all of the underlying mechanisms. It should not, however, restrict access to those mechanisms. The Client is being built in such a way that a user can reach past the levels of abstraction as deeply or shallowly as they need for their own purposes.
 
-## List files
+## Short Term Goals
 
-- https://github.com/rapid7/smb2/milestones/List%20files
+-[ ] Complete all File CRUD(Create Read Update Delete) capabilities
+-[ ] Make sure we can support named pipes
+-[ ] Implement a basic File Server that allows users to register a resource on the server and assign a callback to be fired whenever that resource is required
+-[ ] Integrations with Metasploit Framework
+  -[ ] smb_version module updated to use this library
+  -[ ] psexec module updated to use this library
+  -[ ] Meterpreter named pipe transport 
+  -[ ] Integrate the file server so that exploits can use it to serve files up
 
-## Stat files
+## Long Term Goals
 
-- https://github.com/rapid7/smb2/milestones/Query%20File%20Info
-
-The information needed for what we usually think of as `stat` comes from
-the various [QueryFileInfo](https://msdn.microsoft.com/en-us/library/cc246557.aspx)
-requests. In smbclient, when you type `ls` it sends a
-[FileAllInformation](https://msdn.microsoft.com/en-us/library/ff469436.aspx) request
-
-1. See what Windows does in this case
-2. Implement whatever Windows does
-
-## `smbclient` workalike
-
-- https://github.com/rapid7/smb2/issues/40
-
-## Dialect differences
-
-Requires combing through all the packet descriptions and examples for
-differences between 0x0200, 0x0202, and 0x0224.
-
-### Dialect `0x0200`
-
-- https://github.com/rapid7/smb2/issues/5
-
-Needed for talking to Vista with no patches.
-
-### Dialect `0x0202`
-
-Main thing I tried to emulate with existing client.
-
-### Dialect `0x0224` - *optional*
-
-Last update to 2.x before the switch to 3.x; only used by later versions
-of 2008, if I'm not mistaken. Requires research.
-
-### Dialect `0x030*` - *optional*
-
-Since, from what I understand, anything that supports SMB3.x will also
-support at least 2.02, this is not strictly necessary for talking to
-existing servers, but important for future-proofing.
-
-- https://github.com/rapid7/smb2/milestones/Dialect%200x0300
-
-If it comes down to it, I'd rather have this than 0x0224, but that one
-will be a lot easier, I'm sure.
-
-## Pass-the-Hash in rubyntlm gem
-
-Necessary for preserving the same functionality as existing protocol in
-`Rex::Proto::SMB`. May involve forking gem until they can merge into
-upstream.
-
-## Integration with Metasploit Framework
-
-### Create a new `Smb2::Dispatcher` using `Rex::Socket`
-
-### NTLM
-
-First, we need NTLM support to work for SMB1 and SMB2 protocols. MSF
-has support for NTLM in HTTP as well. The way I see it, we have two
-options for NTLM support:
-
-1. Use rubyntlm in `Rex::Proto::SMB` and `Rex::Proto::Http`.
-   - pro: makes everything that uses NTLM consistent; cleaner API
-   - con: more work
-2. Keep the namespaced copy of our forked NTLM code in
-   `Rex::Proto::NTLM` and use rubyntlm only for `Smb2`
-   - pro: easier
-   - con: code bloat/duplication
-
-Given enough time, I obviously would prefer option 1.
-
-### DCERPC
-
-Make `Rex::Proto::DCERPC` work on top of `Smb2`. It already works on top
-of the old `Rex::Proto::SMB`, but I don't know exactly how much effort
-this will be.
-
-### `Smb2` backports - *optional*
-
-On the bubble
-
-Extend `Smb2`'s bit-struct stuff to work on SMB 1. This would have the
-advantage of consolidating the two libraries and allowing a simpler
-client for negotiating which protocol to use with a given server.
-
-## Server implementation - *probably not*
-
-Many unknown unknowns
-
-## Kerberos support - *probably not*
-
-There is a partial implementation of kerberos in `Rex` that may make
-this easier, but I'm not optimistic on getting it done in the short term
+-[ ] Circle back for SMB3 support
+-[ ] Add SMB3 Encryption
 
